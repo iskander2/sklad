@@ -1,0 +1,163 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой склад</title>
+    <link rel="stylesheet" href="{% static 'sklad/style.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+   <header class="header">
+    <div>
+        <h1>Мой склад</h1>
+        <p>Управление товарами и остатками</p>
+    </div>
+
+    <div class="header-actions">
+
+        <a href="{% url 'add_product' %}" class="add-product-link">
+            + Добавить товар
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Выйти
+            </button>
+        </form>
+
+    </div>
+</header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <main>
+
+        <h2>Мои товары</h2>
+
+        <div class="products-list">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    <div class="product-info">
+
+                        <h3>{{ product.name }}</h3>
+
+                        {% for variant in product.variants.all %}
+
+                            <div class="variant-info">
+
+                                <p>
+                                    Цвет: {{ variant.color|default:"—" }}
+                                    Размер: {{ variant.size|default:"—" }}
+                                </p>
+
+                                <p>
+                                    Остаток: {{ variant.stock_balance }} шт.
+                                </p>
+
+                                <a href="{% url 'edit_variant' variant.id %}">
+                                    Редактировать вариант
+                                </a>
+                                <form method="POST" action="{% url 'delete_variant' variant.id %}">
+    {% csrf_token %}
+
+    <button type="submit"
+            onclick="return confirm('Ты действительно хочешь удалить этот вариант?')">
+        Удалить вариант
+    </button>
+</form>
+
+                                <div class="product-actions">
+
+                                    <form method="POST" action="{% url 'add_stock' variant.id %}">
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="number"
+                                            name="quantity"
+                                            min="1"
+                                            required
+                                            placeholder="Количество"
+                                        >
+
+                                        <button type="submit" class="btn-add">
+                                            Добавить поступление
+                                        </button>
+                                    </form>
+
+                                    <form method="POST" action="{% url 'sell_stock' variant.id %}">
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="number"
+                                            name="quantity"
+                                            min="1"
+                                            required
+                                            placeholder="Количество"
+                                        >
+
+                                        <button type="submit" class="btn-sell">
+                                            Продать
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p>У этого товара пока нет вариантов.</p>
+
+                        {% endfor %}
+
+                        <a href="{% url 'add_variant' product.id %}">
+                            + Добавить вариант товара
+                        </a>
+
+                        <br>
+
+                        <a href="{% url 'edit_product' product.id %}" class="edit-link">
+                            ⋮ Редактировать товар
+                        </a>
+
+                    </div>
+
+                    <div class="stock-info">
+                        <span>Общий остаток</span>
+                        <strong>{{ product.stock_balance }} шт.</strong>
+                    </div>
+
+                    <a href="{% url 'product_history' product.id %}" class="history-link">
+                        Посмотреть историю операций →
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>Товаров пока нет. Добавьте первый товар.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

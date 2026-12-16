@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить вариант товара</title>
+    <link rel="stylesheet" href="{% static 'sklad/add_variant.css' %}">
+</head>
+<body>
+
+    <div class="edit-page">
+        <div class="edit-card">
+
+            <h1>Добавить вариант товара: {{ product.name }}</h1>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Размер:</label>
+                <input type="text" name="size" placeholder="Например, 42">
+
+                <label>Цвет:</label>
+                <input type="text" name="color" placeholder="Например, чёрный">
+
+                <button type="submit">Добавить вариант</button>
+            </form>
+
+            <a href="{% url 'warehouse' %}">Вернуться на склад</a>
+
+        </div>
+    </div>
+
+</body>
+</html>

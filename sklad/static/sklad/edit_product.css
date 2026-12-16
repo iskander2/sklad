@@ -1,0 +1,73 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #253047;
+}
+
+.edit-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.edit-card h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.edit-card p {
+    text-align: center;
+    color: #7b8494;
+    margin-bottom: 30px;
+}
+
+.edit-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.edit-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.edit-card button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #3478f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-card a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #3478f6;
+    text-decoration: none;
+}

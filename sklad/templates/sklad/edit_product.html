@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать товар</title>
+    <link rel="stylesheet" href="{% static 'sklad/edit_product.css' %}">
+</head>
+<body>
+
+<div class="edit-page">
+    <div class="edit-card">
+
+        <h1>Редактировать товар</h1>
+        <p>Изменение характеристик товара</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Название товара</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ product.name }}"
+                required
+            >
+
+            <label>Штук в упаковке</label>
+            <input
+                type="number"
+                name="units_per_pack"
+                min="1"
+                value="{{ product.units_per_pack }}"
+                required
+            >
+
+            <button type="submit">Сохранить изменения</button>
+        </form>
+
+        <a href="{% url 'warehouse' %}">← Вернуться на склад</a>
+
+    </div>
+</div>
+
+</body>
+</html>

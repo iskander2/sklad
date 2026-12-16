@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация компании</title>
+    <link rel="stylesheet" href="{% static 'sklad/register.css' %}">
+</head>
+<body>
+
+<div class="register-page">
+    <div class="register-card">
+
+        <h1>Мой склад</h1>
+        <p>Создайте свою компанию</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Название компании</label>
+            <input
+                type="text"
+                name="organization_name"
+                placeholder="Например, Магазин одежды"
+                required
+            >
+
+            <label>Логин</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Придумайте логин"
+                required
+            >
+
+            <label>Пароль</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Придумайте пароль"
+                required
+            >
+
+            <button type="submit">Создать компанию</button>
+        </form>
+
+        <a href="{% url 'login' %}">Уже есть аккаунт? Войти</a>
+
+    </div>
+</div>
+
+</body>
+</html>

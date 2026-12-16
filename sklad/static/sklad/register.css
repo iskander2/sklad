@@ -1,0 +1,81 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #253047;
+}
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.register-card h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.register-card p {
+    text-align: center;
+    color: #7b8494;
+    margin-bottom: 30px;
+}
+
+.register-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.register-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.register-card button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #3478f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-card a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #3478f6;
+    text-decoration: none;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #fff0f0;
+    color: #d64040;
+    border-radius: 8px;
+}

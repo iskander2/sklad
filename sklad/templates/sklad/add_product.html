@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Добавить товар</title>
+
+    <link rel="stylesheet" href="{% static 'sklad/add_product.css' %}">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="form-card">
+
+            <h1>Добавить товар</h1>
+            <p class="subtitle">Заполните информацию о новом товаре</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Название товара</label>
+                <input type="text" name="name"
+                       placeholder="Например: Nike Air Max" required>
+
+                <label>Размер</label>
+                <input type="text" name="size"
+                       placeholder="Например: 42">
+
+                <label>Цвет</label>
+                <input type="text" name="color"
+                       placeholder="Например: Чёрный">
+
+                <label>Штук в упаковке</label>
+                <input type="number" name="units_per_pack"
+                       value="4" min="1" required>
+
+                <button type="submit">Сохранить товар</button>
+
+                <a href="{% url 'warehouse' %}" class="back-link">
+                    Вернуться на склад
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+
+
+
+

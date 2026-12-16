@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'sklad/edit_variant.css' %}">
+    <title>Редактировать вариант</title>
+</head>
+<body>
+
+    <div class="edit-page">
+        <div class="edit-card">
+
+            <h1>Редактировать вариант: {{ variant.product.name }}</h1>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Размер:</label>
+                <input
+                    type="text"
+                    name="size"
+                    value="{{ variant.size }}"
+                >
+
+                <label>Цвет:</label>
+                <input
+                    type="text"
+                    name="color"
+                    value="{{ variant.color }}"
+                >
+
+                <button type="submit">Сохранить изменения</button>
+            </form>
+
+            <a href="{% url 'warehouse' %}">Вернуться на склад</a>
+
+        </div>
+    </div>
+
+</body>
+</html>

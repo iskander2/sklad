@@ -1,0 +1,87 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>История товара</title>
+
+    <link rel="stylesheet" href="{% static 'sklad/product_history.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="history-card">
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="product-info">
+            <p>Общий остаток:
+                <strong>{{ product.stock_balance }} шт.</strong>
+            </p>
+        </div>
+
+        <h2>История операций</h2>
+
+        {% for movement in movements %}
+
+            <div class="movement">
+
+                <div>
+                    <strong>
+                        {{ movement.get_movement_type_display }}
+                    </strong>
+
+                    <p>
+                        Цвет: {{ movement.variant.color|default:"—" }}
+                    </p>
+
+                    <p>
+                        Размер: {{ movement.variant.size|default:"—" }}
+                    </p>
+
+                    <p>
+                        Дата: {{ movement.created_at|date:"d.m.Y" }}
+                    </p>
+                </div>
+
+                <div class="quantity">
+
+                    {% if movement.movement_type == "in" %}
+                        <span class="incoming">
+                            +{{ movement.quantity }} шт.
+                        </span>
+                    {% else %}
+                        <span class="outgoing">
+                            -{{ movement.quantity }} шт.
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                {% if movement.comment %}
+                    <p>{{ movement.comment }}</p>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>Операций пока нет.</p>
+
+        {% endfor %}
+
+        <a href="{% url 'warehouse' %}" class="back-link">
+            Вернуться на склад
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
